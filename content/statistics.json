@@ -1,0 +1,10 @@
+{
+  "title": "Piracy and armed robbery incidents reported in the Gulf of Guinea",
+  "source": "ICC International Maritime Bureau",
+  "rows": [
+    {"period":"2023","label":"2023","incidents":22,"partial":false,"url":"https://iccwbo.org/news-publications/report/global-maritime-piracy-and-armed-robbery-increased-in-2025/"},
+    {"period":"2024","label":"2024","incidents":18,"partial":false,"url":"https://iccwbo.org/news-publications/report/global-maritime-piracy-and-armed-robbery-increased-in-2025/"},
+    {"period":"2025","label":"2025","incidents":21,"partial":false,"url":"https://iccwbo.org/news-publications/report/global-maritime-piracy-and-armed-robbery-increased-in-2025/"},
+    {"period":"2026-01/2026-09","label":"2026, Jan to Sep","incidents":2,"partial":true,"url":"https://iccwbo.org/news-publications/news/maritime-piracy-incidents-fall-to-lowest-since-1992-but-risk-remains/"}
+  ]
+}

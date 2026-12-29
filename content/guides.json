@@ -1,0 +1,24 @@
+[
+ {"slug":"is-the-gulf-of-guinea-safe-for-ships","title":"Is the Gulf of Guinea safe for ships?","updated":"2026-12-29","reviewed":null,
+  "answer":"Reported attacks are low, but the risk is not zero. The IMB recorded two Gulf of Guinea incidents from January to September 2026, against 21 in all of 2025. Advisers still rate the threat as moderate, with kidnapping for ransom the main concern.",
+  "sections":[
+   {"h":"How many piracy attacks were there in 2026?","chart":true,"p":["Two were reported to the IMB in the first nine months, and none in the third quarter. Other trackers can count differently, because definitions and reporting areas vary."]},
+   {"h":"What kind of attacks happen?","p":["The typical serious case is a boarding by armed men who take crew ashore for ransom. In January 2026 nine crew were taken from the trawler IB Fish 7 off Gabon and later released."]},
+   {"h":"Why have attacks fallen?","p":["The IMB credits continued efforts by coastal states. Nigeria’s Deep Blue Project put dedicated vessels, aircraft and trained personnel to work. Regional navies also share information under the Yaoundé Code of Conduct, signed in 2013."]},
+   {"h":"What should a ship do before entering?","p":["Read the current flag-state and MARAD advisories, carry out a voyage-specific risk assessment, apply industry best management practices, and register with MDAT-GoG when entering the Voluntary Reporting Area."]}],
+  "sources":[{"name":"ICC, nine-month 2026 report","url":"https://iccwbo.org/news-publications/news/maritime-piracy-incidents-fall-to-lowest-since-1992-but-risk-remains/"},{"name":"ICC, 2025 annual report","url":"https://iccwbo.org/news-publications/report/global-maritime-piracy-and-armed-robbery-increased-in-2025/"},{"name":"Atlins, 23 December 2026","url":"https://atlins.co.uk/wp-content/uploads/2026/12/Global-Maritime-Security-Report-23-Dec-2026-2.pdf"}]},
+ {"slug":"how-to-report-a-piracy-incident-gulf-of-guinea","title":"How to report a piracy incident in the Gulf of Guinea","updated":"2026-12-29","reviewed":null,
+  "answer":"Contact MDAT-GoG first: watchkeepers@mdat-gog.org or +33 2 98 22 88 88, monitored 24 hours a day. Then report to the IMB Piracy Reporting Centre and your flag state. MDAT-GoG shares information but does not coordinate the response to a ship under attack.",
+  "sections":[
+   {"h":"What is MDAT-GoG?","p":["The Maritime Domain Awareness for Trade, Gulf of Guinea, is run by the French and British navies. It collects reports from merchant ships and passes warnings to others nearby."]},
+   {"h":"What is the Voluntary Reporting Area?","p":["It is the zone marked on security charts UKHO Q6114 and SHOM 8801CSD. Ships that report on entry can be warned directly, because the centre knows their position and contact details."]},
+   {"h":"What should the report contain?","p":["Send what you have as early as you can, then follow up. Give the ship’s name and IMO number, position, time in UTC, what happened, the number of attackers and boats, weapons seen, and the condition of the crew."]},
+   {"h":"Are these contact details current?","p":["They match a 2025 US advisory and a December 2024 MDAT-GoG weekly report. Check them against your latest security chart before a voyage, and do not rely on a news site for emergency contacts."]}],
+  "sources":[{"name":"MARAD advisory 2025-015","url":"https://www.maritime.dot.gov/msci/2025-015-gulf-guinea-piracyarmed-robberykidnapping-ransom"},{"name":"MDAT-GoG weekly report 52/24","url":"https://intercargo.org/wp-content/uploads/2024/12/UNCLASSIFIED_20241227_MDAT-GoG-Weekly-Report_52-24.pdf"},{"name":"BMP West Africa","url":"https://mc.nato.int/resources/site58/General/BMP%20WEST%20AFRICA/40599%20-%20BMP_West_Africa.pdf"}]},
+ {"slug":"which-countries-are-on-the-gulf-of-guinea","title":"Which countries are on the Gulf of Guinea?","updated":"2026-12-29","reviewed":null,
+  "answer":"In the narrow sense, the gulf runs from Cape Palmas, near the Liberia and Côte d’Ivoire border, to Cape Lopez in Gabon. That takes in Côte d’Ivoire, Ghana, Togo, Benin, Nigeria, Cameroon, Equatorial Guinea, São Tomé and Príncipe, and Gabon. Security and energy reporting usually goes further, to Congo and Angola.",
+  "sections":[
+   {"h":"Why does Beamdeck include Angola and Congo?","p":["Both share the same shipping routes, offshore contractors and security arrangements as their neighbours. Angola is also a member of the Gulf of Guinea Commission."]},
+   {"h":"Why do definitions matter?","p":["Incident totals depend on the boundary used. When two sources disagree on a number, check the area each one covers before comparing them."]}],
+  "sources":[{"name":"International Hydrographic Organization, Limits of Oceans and Seas (S-23)"}]}
+]

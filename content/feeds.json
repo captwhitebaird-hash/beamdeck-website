@@ -1,0 +1,39 @@
+{
+  "keepDays": 180,
+  "maxItems": 600,
+  "exclude": [
+    "Puente de Mando",
+    "Britannica",
+    "Trinity Spirit"
+  ],
+  "feeds": [
+    {
+      "name": "gCaptain",
+      "type": "rss",
+      "url": "https://gcaptain.com/feed/"
+    },
+    {
+      "name": "Google News: security",
+      "type": "rss",
+      "aggregator": true,
+      "url": "https://news.google.com/rss/search?q=%22Gulf+of+Guinea%22+(piracy+OR+navy+OR+maritime)+when:14d&hl=en&gl=NG&ceid=NG:en"
+    },
+    {
+      "name": "Google News: Nigeria security",
+      "type": "rss",
+      "aggregator": true,
+      "url": "https://news.google.com/rss/search?q=Nigeria+(NIMASA+OR+%22Deep+Blue+Project%22+OR+piracy+OR+%22Nigerian+Navy%22)+when:7d&hl=en&gl=NG&ceid=NG:en"
+    },
+    {
+      "name": "Google News: offshore",
+      "type": "rss",
+      "aggregator": true,
+      "url": "https://news.google.com/rss/search?q=(Nigeria+OR+Ghana+OR+Angola+OR+Gabon+OR+%22Ivory+Coast%22)+(FPSO+OR+deepwater+OR+%22offshore+oil%22)+when:14d&hl=en&gl=NG&ceid=NG:en"
+    },
+    {
+      "name": "GDELT",
+      "type": "gdelt",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22gulf%20of%20guinea%22%20sourcelang:english&mode=artlist&maxrecords=75&timespan=7d&sort=datedesc&format=json"
+    }
+  ]
+}

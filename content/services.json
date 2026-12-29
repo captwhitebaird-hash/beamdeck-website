@@ -1,0 +1,10 @@
+[
+ {"slug":"maritime-security","name":"Maritime security","for":"Maritime and oil industry clients",
+  "answer":"Beamdeck provides maritime security for the maritime and oil industries along the West African coast. We currently operate in Nigerian coastal waters.",
+  "ready":["Vessel or asset type, and its flag","Route, port or field, and the dates","Any security assessment you already have","Requirements set by your insurer, charterer or client"],
+  "topic":"security","reading":["is-the-gulf-of-guinea-safe-for-ships","how-to-report-a-piracy-incident-gulf-of-guinea"]},
+ {"slug":"offshore-support","name":"Technical and logistics support","for":"Oil companies",
+  "answer":"Beamdeck provides technical and logistics support to oil companies working in Nigerian coastal waters. Tell us what the job needs, where and when, and we will discuss how to support it.",
+  "ready":["Field, terminal or port to be served","The technical task, or the cargo type and weight","Start date, length and frequency of the work","Client or operator standards that apply"],
+  "topic":"offshore","reading":["which-countries-are-on-the-gulf-of-guinea"]}
+]

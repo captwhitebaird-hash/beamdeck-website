@@ -1,0 +1,13 @@
+[
+ {"slug":"nigeria","name":"Nigeria","code":"566","at":[7.6,9.3],"match":["nigeria","nigerian","lagos","niger delta","port harcourt","nimasa","bonny","nnpc"]},
+ {"slug":"ghana","name":"Ghana","code":"288","at":[-1.2,7.6],"match":["ghana","ghanaian","tema","takoradi"]},
+ {"slug":"cote-divoire","name":"Côte d’Ivoire","code":"384","at":[-5.6,7.5],"match":["ivory coast","côte d'ivoire","cote d'ivoire","côte d’ivoire","ivorian","abidjan"]},
+ {"slug":"togo","name":"Togo","code":"768","at":[0.95,6.9],"match":["togo","togolese","lomé","lome"]},
+ {"slug":"benin","name":"Benin","code":"204","at":[2.3,10.2],"match":["republic of benin","cotonou","benin navy","beninese"]},
+ {"slug":"cameroon","name":"Cameroon","code":"120","at":[12.3,5.4],"match":["cameroon","cameroonian","douala","kribi"]},
+ {"slug":"equatorial-guinea","name":"Equatorial Guinea","code":"226","at":[7.3,2.3],"match":["equatorial guinea","malabo","bioko"]},
+ {"slug":"sao-tome-and-principe","name":"São Tomé and Príncipe","code":"678","at":[4.4,0.2],"match":["sao tome","são tomé"]},
+ {"slug":"gabon","name":"Gabon","code":"266","at":[11.7,-0.7],"match":["gabon","gabonese","libreville","port-gentil"]},
+ {"slug":"congo","name":"Congo","code":"178","at":[15.6,0.6],"match":["republic of congo","republic of the congo","congo-brazzaville","pointe-noire","congo lng"]},
+ {"slug":"angola","name":"Angola","code":"024","at":[15.6,-9.2],"match":["angola","angolan","luanda","cabinda"]}
+]

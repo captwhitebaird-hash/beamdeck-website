@@ -1,0 +1,18 @@
+{
+  "name": "Beamdeck",
+  "legalName": "Beamdeck Group Limited",
+  "url": "https://www.beamdeckgroup.com",
+  "description": "Beamdeck Group Limited is a Nigerian maritime logistics and security company. It provides technical and logistics support to oil companies, and maritime security along the West African coast. It currently operates in Nigerian coastal waters.",
+  "newsDescription": "Beamdeck tracks piracy, naval activity and offshore oil and gas in the Gulf of Guinea, with a source and a date on every item.",
+  "contactEmail": "info@beamdeckgroup.com",
+  "phone": "+234 806 484 0311",
+  "address": {
+    "street": "Plot 10, Block 18b, Chief Albert Iyorah Street, Off Babatunde Anjous St., Admiralty Way, Lekki Phase 1",
+    "city": "Lagos",
+    "country": "Nigeria",
+    "countryCode": "NG"
+  },
+  "rcNumber": "1455804",
+  "sameAs": [],
+  "allowAiTraining": true
+}
