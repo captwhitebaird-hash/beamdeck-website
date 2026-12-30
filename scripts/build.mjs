@@ -3,6 +3,7 @@ import { dirname, relative, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { geoMercator, geoPath, geoGraticule } from 'd3-geo';
 import { feature, mesh } from 'topojson-client';
+import { scene } from './scenes.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PREVIEW = process.argv.includes('--preview'); // relative links, for opening from any folder
@@ -34,7 +35,7 @@ const pages = []; // {path, lastmod, title, md}
 const write = async (p, body) => { const f = join(OUT, p); await mkdir(dirname(f), { recursive: true }); await writeFile(f, body); };
 
 // Structured data
-const org = { '@type': 'Organization', '@id': abs('/#org'), name: site.name, legalName: site.legalName, url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/logo.png'), width: 900, height: 1002 }, areaServed: [{ '@type': 'Country', name: 'Nigeria' }, { '@type': 'Place', name: 'West African coast' }], identifier: { '@type': 'PropertyValue', name: 'Nigeria CAC registration (RC)', value: site.rcNumber }, description: site.description, knowsAbout: ['Maritime security', 'Offshore technical support', 'Marine logistics', 'Gulf of Guinea', 'Nigerian coastal waters', 'Piracy'], makesOffer: services.map(s => ({ '@type': 'Offer', itemOffered: { '@id': abs(`/services/${s.slug}/#service`) } })), telephone: site.phone, contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: site.contactEmail, telephone: site.phone }, address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressCountry: site.address.countryCode }, ...(site.sameAs.length && { sameAs: site.sameAs }), ...(site.contactEmail && { email: site.contactEmail }) };
+const org = { '@type': 'Organization', '@id': abs('/#org'), name: site.name, legalName: site.legalName, url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/logo.png'), width: 900, height: 1002 }, areaServed: [{ '@type': 'Country', name: 'Nigeria' }, { '@type': 'Place', name: 'West African coast' }], identifier: { '@type': 'PropertyValue', name: 'Nigeria CAC registration (RC)', value: site.rcNumber }, description: site.description, knowsAbout: ['Maritime security', 'Offshore technical support', 'Marine logistics', 'Barge and tug services', 'Container barging', 'Bulk cargo loading and discharge', 'Mud tank barges', 'Swamp rig support', 'Gulf of Guinea', 'Nigerian coastal waters', 'Piracy'], makesOffer: services.map(s => ({ '@type': 'Offer', itemOffered: { '@id': abs(`/services/${s.slug}/#service`) } })), telephone: site.phone, contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: site.contactEmail, telephone: site.phone }, address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressCountry: site.address.countryCode }, ...(site.sameAs.length && { sameAs: site.sameAs }), ...(site.contactEmail && { email: site.contactEmail }) };
 const crumbsLd = c => ({ '@type': 'BreadcrumbList', itemListElement: c.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(path) })) });
 const listLd = (name, items) => ({ '@type': 'ItemList', name, itemListElement: items.map((b, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/briefs/${b.slug}/`), name: b.title })) });
 const cite = s => s.map(x => ({ '@type': 'CreativeWork', name: x.name, ...(x.url && { url: x.url }) }));
@@ -134,10 +135,12 @@ if (PREVIEW) await write('style.css', (await readFile(join(OUT, 'style.css'), 'u
 
 // Services
 const serviceLd = s => ({ '@type': 'Service', '@id': abs(`/services/${s.slug}/#service`), name: s.name, serviceType: s.name, description: s.answer, url: abs(`/services/${s.slug}/`), provider: { '@id': abs('/#org') }, areaServed: s.slug === 'maritime-security' ? [{ '@type': 'Country', name: 'Nigeria' }, { '@type': 'Place', name: 'West African coast' }] : { '@type': 'Country', name: 'Nigeria' }, audience: { '@type': 'BusinessAudience', name: s.for } });
+// A real photo in static/photos replaces the drawing once content/services.json names it.
+const picture = s => s.photo ? `<figure class="pic"><img src="/photos/${e(s.photo)}" alt="${e(s.photoAlt)}"></figure>` : s.picture ? `<figure class="pic"><div class="sky">${scene(s.picture)}</div><figcaption>Illustration</figcaption></figure>` : '';
 const offer = s => `<div><h3><a href="/services/${s.slug}/">${e(s.name)}</a></h3><p>${e(s.answer)}</p><p class="meta">For ${e(s.for[0].toLowerCase() + s.for.slice(1))}</p></div>`;
 const servicesMd = `## Services\n\n${services.map(s => `- [${s.name}](${abs(`/services/${s.slug}/`)}): ${s.answer}`).join('\n')}\n`;
 await page({
-  path: '/services/', title: `Maritime security and offshore support services in Nigeria | ${site.name}`, desc: site.description, crumbs: [['Home', '/'], ['Services', '/services/']], ld: services.map(serviceLd),
+  path: '/services/', title: `Barge, tug, mud tank barge and maritime security services in Nigeria | ${site.name}`, desc: site.description, crumbs: [['Home', '/'], ['Services', '/services/']], ld: services.map(serviceLd),
   body: `<div class="wrap stack-l" style="padding-bottom:64px"><h1>Services</h1><p class="answer">${e(site.description)}</p><div class="offer" style="margin-top:36px">${services.map(offer).join('')}</div>${cta}</div>`,
 });
 for (const s of services) {
@@ -145,21 +148,21 @@ for (const s of services) {
   await page({
     path, title: `${s.name} in Nigeria | ${site.name}`, desc: s.answer, crumbs: [['Home', '/'], ['Services', '/services/'], [s.name, path]], ld: [serviceLd(s)],
     md: `# ${s.name}\n\n${s.answer}\n\nFor: ${s.for}. Provider: ${site.name}. URL: ${abs(path)}\n\n## What to have ready\n\n${s.ready.map(r => `- ${r}`).join('\n')}\n`,
-    body: `<div class="wrap stack-l" style="padding-bottom:64px"><h1>${e(s.name)}</h1><p class="answer">${e(s.answer)}</p>${cta}<div class="offer" style="margin-top:36px"><div><h2>Who it is for</h2><p>${e(s.for)}.</p></div><div><h2>What to have ready</h2><ul class="facts" style="margin-top:8px">${s.ready.map(r => `<li>${e(r)}</li>`).join('')}</ul></div></div><h2>Useful reading</h2><ul class="facts">${s.reading.map(r => guides.find(g => g.slug === r)).map(g => `<li><a href="/guides/${g.slug}/">${e(g.title)}</a></li>`).join('')}</ul></div>${wrap(`<h2 style="margin-bottom:20px">Latest ${TOPICS[s.topic].toLowerCase()} news</h2>${list(news, briefItem).replace('class="list"', 'class="list three"')}`, 'seabg')}`,
+    body: `<div class="wrap stack-l" style="padding-bottom:64px"><h1>${e(s.name)}</h1><p class="answer">${e(s.answer)}</p>${cta}${picture(s)}<div class="offer" style="margin-top:36px"><div><h2>Who it is for</h2><p>${e(s.for)}.</p></div><div><h2>What to have ready</h2><ul class="facts" style="margin-top:8px">${s.ready.map(r => `<li>${e(r)}</li>`).join('')}</ul></div></div><h2>Useful reading</h2><ul class="facts">${s.reading.map(r => guides.find(g => g.slug === r)).map(g => `<li><a href="/guides/${g.slug}/">${e(g.title)}</a></li>`).join('')}</ul></div>${wrap(`<h2 style="margin-bottom:20px">Latest ${TOPICS[s.topic].toLowerCase()} news</h2>${list(news, briefItem).replace('class="list"', 'class="list three"')}`, 'seabg')}`,
   });
 }
 if (hasContact) await page({
-  path: '/contact/', title: `Contact ${site.name}`, desc: `Contact ${site.name} in Lagos, Nigeria, about maritime security or technical and logistics support.`, crumbs: [['Home', '/'], ['Contact', '/contact/']], ld: [{ '@type': 'ContactPage', url: abs('/contact/'), about: { '@id': abs('/#org') } }],
+  path: '/contact/', title: `Contact ${site.name}`, desc: `Contact ${site.name} in Lagos, Nigeria, about barges, tugs, a mud tank barge, technical support or maritime security.`, crumbs: [['Home', '/'], ['Contact', '/contact/']], ld: [{ '@type': 'ContactPage', url: abs('/contact/'), about: { '@id': abs('/#org') } }],
   body: `<div class="wrap stack-l" style="padding-bottom:64px"><h1>Contact ${e(site.name)}</h1>${site.contactEmail ? `<p class="answer">Email <a href="mailto:${e(site.contactEmail)}">${e(site.contactEmail)}</a></p>` : ''}${site.phone ? `<p class="answer">Phone <a href="tel:${e(site.phone.replace(/[^+\d]/g, ''))}">${e(site.phone)}</a></p>` : ''}<h2>Office</h2><p>${e(site.legalName)}<br>${e(address)}</p><p class="meta">RC ${e(site.rcNumber)}</p><p>This is not an emergency line. If a ship is under attack, see <a href="/guides/how-to-report-a-piracy-incident-gulf-of-guinea/">how to report an incident</a>.</p></div>`,
 });
 
 // Home
 await page({
-  path: '/', title: `${site.name} Group: maritime security and offshore support, Nigeria`, desc: site.description,
+  path: '/', title: `${site.name} Group: barges, tugs and maritime security in Nigeria`, desc: site.description,
   ld: [...services.map(serviceLd), listLd('Latest briefs', briefs.slice(0, 6))],
-  body: `<section class="hero">${await map()}<div class="say"><div class="wrap"><h1>Maritime security and offshore support in Nigerian waters</h1><p>${e(site.description)} We also track security and offshore news across the Gulf of Guinea.</p><p>${hasContact ? '<a class="btn" href="/contact/">Contact Beamdeck</a>' : '<a class="btn" href="/services/">See our services</a>'}</p></div></div></section>
+  body: `<section class="ops"><div class="wrap"><h1>Barges, tugs and maritime security in Nigerian waters</h1><p>We load and discharge bulk and container cargo, supply a mud tank barge to swamp rigs, support oil companies and provide maritime security.</p><p>${hasContact ? '<a class="btn" href="/contact/">Contact Beamdeck</a>' : '<a class="btn" href="/services/">See our services</a>'}</p></div><div class="scenes">${scene('loading')}${scene('mud')}</div></section>
 ${wrap(`<div class="offer">${services.map(offer).join('')}</div>`)}
-${wrap(`<div class="stack-l"><h2>${e(status.headline)}</h2><p>${e(status.text)}</p><p class="meta">Assessment for the week to ${time(status.to)}. Source: ${sourceLink(status.source)}</p></div>`, 'seabg')}
+<section class="hero">${await map()}<div class="say"><div class="wrap"><h2>${e(status.headline)}</h2><p>${e(status.text)}</p><p class="meta">Assessment for the week to ${time(status.to)}. Source: ${sourceLink(status.source)}</p></div></div></section>
 ${wire.items.length ? wrap(`<div class="two"><div><div class="head"><h2>Briefs</h2><a href="/news/">All news</a></div>${list(briefs.slice(0, 6), briefItem)}</div><div><div class="head"><h2>From the wire</h2></div>${list(wire.items.slice(0, 9), wireItem)}</div></div>`)
     : wrap(`<div class="head"><h2>Latest news</h2><a href="/news/">All ${briefs.length} briefs</a></div><div class="cols">${list(briefs.slice(0, 3), briefItem)}${list(briefs.slice(3, 6), briefItem)}</div>`)}
 ${wrap(`<div class="stack-l"><h2>Gulf of Guinea attacks have dropped sharply in 2026</h2>${chart}<p><a href="/incidents/">See the incident log</a></p></div>`, 'landbg')}

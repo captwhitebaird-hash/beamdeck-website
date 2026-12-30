@@ -1,10 +1,18 @@
 [
+ {"slug":"barges-and-tugs","name":"Barges and tugs","for":"Cargo owners, shipping lines, terminals and oil companies","picture":"loading","photo":"","photoAlt":"",
+  "answer":"Beamdeck provides barges and tugs for loading and discharging bulk cargo and containers in Nigerian coastal waters.",
+  "ready":["Bulk cargo type and tonnage, or number and size of containers","Loading and discharge points","Dates, and how long you need the barge","Water depth or access limits you know of"],
+  "topic":"shipping","reading":["which-countries-are-on-the-gulf-of-guinea"]},
+ {"slug":"mud-tank-barge","name":"Mud tank barge","for":"Oil companies and drilling contractors working on swamp rigs","picture":"mud","photo":"","photoAlt":"",
+  "answer":"Beamdeck provides a mud tank barge for swamp rig platforms. It moors alongside the rig, stores drilling mud close to the well and pumps it across as drilling needs it.",
+  "ready":["Rig name and location","Mud type and the storage volume you need","Start date and expected length of hire","Water depth and access route to the rig"],
+  "topic":"offshore","reading":["which-countries-are-on-the-gulf-of-guinea"]},
  {"slug":"maritime-security","name":"Maritime security","for":"Maritime and oil industry clients",
   "answer":"Beamdeck provides maritime security for the maritime and oil industries along the West African coast. We currently operate in Nigerian coastal waters.",
   "ready":["Vessel or asset type, and its flag","Route, port or field, and the dates","Any security assessment you already have","Requirements set by your insurer, charterer or client"],
   "topic":"security","reading":["is-the-gulf-of-guinea-safe-for-ships","how-to-report-a-piracy-incident-gulf-of-guinea"]},
- {"slug":"offshore-support","name":"Technical and logistics support","for":"Oil companies",
-  "answer":"Beamdeck provides technical and logistics support to oil companies working in Nigerian coastal waters. Tell us what the job needs, where and when, and we will discuss how to support it.",
-  "ready":["Field, terminal or port to be served","The technical task, or the cargo type and weight","Start date, length and frequency of the work","Client or operator standards that apply"],
+ {"slug":"technical-support","name":"Technical support","for":"Oil companies",
+  "answer":"Beamdeck provides technical support to oil companies working in Nigerian coastal waters. Tell us what the job needs, where and when, and we will discuss how to support it.",
+  "ready":["Field, terminal or port to be served","The technical task","Start date, length and frequency of the work","Client or operator standards that apply"],
   "topic":"offshore","reading":["which-countries-are-on-the-gulf-of-guinea"]}
 ]

@@ -14,6 +14,7 @@ Company site for Beamdeck, a maritime logistics and security company, with a Gul
 | --- | --- |
 | Home page assessment (weekly) | `content/status.json` |
 | Services | `content/services.json` |
+| Real photos | Put the file in `static/photos/`, then set `photo` and `photoAlt` in `content/services.json`. It replaces the drawing on that service page |
 | News briefs | `content/briefs.json` |
 | Incident log, yearly totals | `content/incidents.json`, `content/statistics.json` |
 | Guides | `content/guides.json` |
